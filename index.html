@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Media Gallery</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(135deg, #ff9933, #ffffff, #138808);
+        background-size: 400% 400%;
+        animation: gradient 8s ease infinite;
+    }
+    @keyframes gradient {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+    header {
+        text-align: center;
+        padding: 20px;
+        color: white;
+        background-color: rgba(0,0,0,0.5);
+    }
+    .upload-btn {
+        display: inline-block;
+        background: #ff9933;
+        color: white;
+        padding: 10px 20px;
+        margin-top: 10px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 10px 0;
+        padding: 0 10px;
+    }
+    .tab {
+        background: white;
+        padding: 8px 15px;
+        margin: 5px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+    .tab.active { background: #ff9933; color: white; }
+    .gallery { display: none; padding: 10px; }
+    .gallery.active { display: block; }
+    iframe {
+        width: 100%;
+        height: 60vh;
+        border: none;
+        border-radius: 10px;
+        background: white;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+        header h1 { font-size: 20px; }
+        header p { font-size: 14px; }
+        .upload-btn { font-size: 14px; padding: 8px 15px; }
+        .tab { font-size: 13px; padding: 6px 12px; }
+        iframe { height: 50vh; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📸 College Event Media Gallery</h1>
+    <p>Day-wise Photos & Videos</p>
+    <a href="YOUR_GOOGLE_FORM_LINK" target="_blank" class="upload-btn">📤 Upload Media</a>
+</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="openGallery(1)">Day 1</div>
+    <div class="tab" onclick="openGallery(2)">Day 2</div>
+    <div class="tab" onclick="openGallery(3)">Day 3</div>
+    <div class="tab" onclick="openGallery(4)">Day 4</div>
+    <div class="tab" onclick="openGallery(5)">Day 5</div>
+</div>
+
+<div class="gallery active" id="gallery1">
+    <iframe src="https://drive.google.com/embeddedfolderview?id=YOUR_DAY1_FOLDER_ID#grid"></iframe>
+</div>
+<div class="gallery" id="gallery2">
+    <iframe src="https://drive.google.com/embeddedfolderview?id=YOUR_DAY2_FOLDER_ID#grid"></iframe>
+</div>
+<div class="gallery" id="gallery3">
+    <iframe src="https://drive.google.com/embeddedfolderview?id=YOUR_DAY3_FOLDER_ID#grid"></iframe>
+</div>
+<div class="gallery" id="gallery4">
+    <iframe src="https://drive.google.com/embeddedfolderview?id=YOUR_DAY4_FOLDER_ID#grid"></iframe>
+</div>
+<div class="gallery" id="gallery5">
+    <iframe src="https://drive.google.com/embeddedfolderview?id=YOUR_DAY5_FOLDER_ID#grid"></iframe>
+</div>
+
+<script>
+    function openGallery(day) {
+        let tabs = document.querySelectorAll('.tab');
+        let galleries = document.querySelectorAll('.gallery');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        galleries.forEach(gal => gal.classList.remove('active'));
+        tabs[day-1].classList.add('active');
+        document.getElementById(`gallery${day}`).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
